@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시작과 끝 팀 발표 💪✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nanum Gothic', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 10;
+        }
+        
+        .slide.prev {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        
+        /* 각 슬라이드 배경 */
+        .slide-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .slide-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .slide-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .slide-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .slide-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .slide-6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .slide-7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .slide-8 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .slide-9 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .slide-10 { background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%); }
+        
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 900px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        h3 {
+            color: #f5576c;
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+            font-weight: 700;
+        }
+        
+        p, li {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        
+        li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #f5576c 0%, #ffd700 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .team-info {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Nanum Gothic', sans-serif;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+        
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f5576c, #ffd700);
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+        
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #667eea;
+            z-index: 1000;
+        }
+        
+        .graph-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .graph-container img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+        
+        .good-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        .improve-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            h2 {
+                font-size: 1.6em;
+            }
+            p, li {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress" id="progress"></div>
+    <div class="slide-number" id="slideNumber">1 / 10</div>
+    
+    <div class="slide-container">
+        <!-- 슬라이드 1: 표지 -->
+        <div class="slide active slide-1">
+            <div class="content">
+                <h1>💪 악력의 크기와 <br>전완근 둘레의 관계 ✨</h1>
+                <div class="team-info">
+                    <h2>팀명: 시작과 끝 🌟</h2>
+                    <p style="text-align: center; font-size: 1.3em; margin-top: 15px;">
+                        <strong>강승윤</strong> (서기, 데이터 조사, 발표자료 제작)<br>
+                        <strong>홍해솔</strong> (발표, 데이터 조사, 발표자료 제작)
+                    </p>
+                </div>
+                <p style="text-align: center; font-size: 1.4em; color: #667eea; margin-top: 30px;">
+                    <span class="emoji">👉</span> 클릭해서 다음으로! <span class="emoji">👈</span>
+                </p>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 2: 연구 동기 -->
+        <div class="slide slide-2">
+            <div class="content">
+                <h2>🤔 왜 이 주제를 선택했을까?</h2>
+                <div class="box">
+                    <p><span class="emoji">💭</span> 평소 악력을 잴 때 악력이 잘 나오는 친구들이 궁금했어요!</p>
+                    <p><span class="emoji">🔍</span> 악력이 센 친구들을 보니 <span class="highlight">전완근(팔뚝)</span>이 커 보였어요!</p>
+                    <p><span class="emoji">❓</span> 전완근이 크면 악력도 셀까? 전완근이 작으면 악력도 약할까?</p>
+                    <p><span class="emoji">🎯</span> 악력과 전완근 둘레의 관계를 알고 싶었어요!</p>
+                </div>
+                <div class="conclusion">
+                    일상생활의 관찰이 과학 연구의 시작! 🌈
+                </div>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 3: 가설 및 방법 -->
+        <div class="slide slide-3">
+            <div class="content">
+                <h2>🎯 우리의 가설</h2>
+                <div class="box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <h3 style="text-align: center; color: white; font-size: 1.8em;">
+                        전완근의 둘레가 클수록<br>악력의 크기도 클 것이다! 💪
+                    </h3>
+                </div>
+                
+                <h3 style="margin-top: 40px;">📋 자료 수집 방법</h3>
+                <ul>
+                    <li>우리 반 학생들을 대상으로 직접 조사했어요</li>
+                    <li>같은 악력계로 측정해서 정확도를 높였어요</li>
+                    <li>전완근 둘레를 cm 단위로 측정했어요</li>
+                    <li>악력을 kg 단위로 측정했어요</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 4: 산점도 -->
+        <div class="slide slide-4">
+            <div class="content">
+                <h2>📊 우리가 만든 산점도 그래프</h2>
+                <div class="graph-container">
+                    <img src="/mnt/user-data/uploads/2025129141730_산점도_전완근의_둘레_-__1_.jpg" alt="산점도 그래프">
+                </div>
+                <p style="text-align: center; margin-top: 20px;">
+                    <span class="emoji">📈</span> 가로축: 전완근 둘레 (cm)<br>
+                    <span class="emoji">📏</span> 세로축: 악력의 크기 (kg)
+                </p>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 5: 그래프 패턴 분석 -->
+        <div class="slide slide-5">
+            <div class="content">
+                <h2>🔍 그래프에서 발견한 것</h2>
+                <div class="box good-box">
+                    <h3>✅ 양의 상관관계 발견!</h3>
+                    <p><span class="emoji">📈</span> 전완근 둘레가 23cm → 32cm로 커질수록</p>
+                    <p><span class="emoji">💪</span> 악력도 20kg → 60kg로 증가하는 경향!</p>
+                    <p><span class="emoji">↗️</span> 왼쪽 아래에서 오른쪽 위로 올라가는 패턴</p>
+                </div>
+                
+                <div class="box" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <h3>🤔 하지만 점들이 흩어져 있어요</h3>
+                    <p><span class="emoji">📌</span> 같은 전완근 둘레(26cm)여도 악력은 30~45kg로 다양해요</p>
+                    <p><span class="emoji">💡</span> 전완근 둘레 외에도 다른 요인들이 영향을 준다는 의미!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 6: 가설 검증 -->
+        <div class="slide slide-6">
+            <div class="content">
+                <h2>✨ 가설 검증 결과</h2>
+                <div class="conclusion" style="font-size: 1.5em; padding: 40px;">
+                    🎉 우리의 가설이 맞았어요! 🎉
+                </div>
+                
+                <div class="box good-box">
+                    <p style="font-size: 1.3em; text-align: center;">
+                        <strong>전완근 둘레가 커질수록<br>악력도 증가하는 경향이 분명히 보여요!</strong>
+                    </p>
+                </div>
+                
+                <div class="box">
+                    <h3>💭 하지만 완벽하게 일치하지는 않았어요</h3>
+                    <p><span class="emoji">👍</span> 이게 오히려 더 좋은 발견이에요!</p>
+                    <p><span class="emoji">🔬</span> "전완근 둘레 외에도 악력에 영향을 주는 다른 요인들이 있다"는 걸 알게 됐어요</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 7: 결과 이유 분석 -->
+        <div class="slide slide-7">
+            <div class="content">
+                <h2>🤓 왜 이런 결과가 나왔을까?</h2>
+                
+                <div class="box good-box">
+                    <h3>✅ 양의 상관관계가 나타난 이유</h3>
+                    <ul>
+                        <li><strong>근육량:</strong> 전완근이 굵다 = 근육이 많다 = 힘이 세다!</li>
+                        <li><strong>악력 근육:</strong> 손가락을 구부리는 근육이 전완근에 있어요</li>
+                    </ul>
+                </div>
+                
+                <div class="box improve-box">
+                    <h3>🤔 점들이 흩어진 이유</h3>
+                    <ul>
+                        <li>근육의 질 (근섬유 타입, 훈련 정도)</li>
+                        <li>측정 조건 (컨디션, 손잡이 쥐는 방법)</li>
+                        <li>유전적 요인 (타고난 근력)</li>
+                        <li>운동 경험 (클라이밍, 턱걸이 등)</li>
+                        <li>측정 오차 (측정 위치, 줄자 조이는 강도)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 8: 연구의 장점 -->
+        <div class="slide slide-8">
+            <div class="content">
+                <h2>🌟 우리 연구의 장점</h2>
+                <div class="box good-box">
+                    <ul style="font-size: 1.2em;">
+                        <li><strong>실생활 관찰:</strong> 직접 본 것을 연구 주제로 만들었어요</li>
+                        <li><strong>명확한 가설:</strong> 검증 가능한 가설을 잘 세웠어요</li>
+                        <li><strong>직접 수집:</strong> 우리 반 친구들 데이터를 직접 모았어요</li>
+                        <li><strong>시각화:</strong> 산점도로 관계를 잘 보여줬어요</li>
+                        <li><strong>충분한 데이터:</strong> 약 30개의 데이터로 패턴 발견!</li>
+                        <li><strong>측정 도구 통일:</strong> 같은 악력계 사용으로 신뢰성 UP! 👏</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 9: 개선점 및 추가 질문 -->
+        <div class="slide slide-9">
+            <div class="content">
+                <h2>💡 더 좋아질 수 있는 점</h2>
+                <div class="box improve-box">
+                    <h3>📝 다음에는 이렇게!</h3>
+                    <ul>
+                        <li>측정 시간대와 조건을 기록하기</li>
+                        <li>3번 측정해서 평균값 사용하기</li>
+                        <li>오른손잡이/왼손잡이 구분하기</li>
+                        <li>평소 하는 운동 조사하기</li>
+                        <li>남학생/여학생 패턴 비교하기</li>
+                    </ul>
+                </div>
+                
+                <div class="box" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                    <h3>🔬 추가로 탐구해볼 질문들</h3>
+                    <div class="question-box">
+                        <p>🤚 오른손과 왼손의 차이는?</p>
+                    </div>
+                    <div class="question-box">
+                        <p>🏃 운동 종류에 따라 다를까?</p>
+                    </div>
+                    <div class="question-box">
+                        <p>📅 한 달 운동하면 둘 다 증가할까?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 슬라이드 10: 결론 -->
+        <div class="slide slide-10">
+            <div class="content">
+                <h1>🎉 결론 🎉</h1>
+                
+                <div class="conclusion" style="font-size: 1.4em; margin: 30px 0;">
+                    전완근 둘레가 클수록<br>악력도 커지는 경향이 있어요!<br>
+                    하지만 그게 전부는 아니에요! 💪
+                </div>
+                
+                <div class="box good-box">
+                    <h3 style="text-align: center;">🌈 우리가 배운 것</h3>
+                    <p style="text-align: center; font-size: 1.2em;">
+                        실제 세계는 복잡하고<br>
+                        여러 요인들이 함께 작용해요!<br>
+                        이게 바로 과학의 재미! 🔬
+                    </p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 20px; margin-top: 30px; text-align: center;">
+                    <h2 style="color: white;">감사합니다! 🙏✨</h2>
+                    <p style="color: white; font-size: 1.3em; margin-top: 15px;">
+                        시작과 끝 팀<br>
+                        강승윤 & 홍해솔
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn">⬅️ 이전</button>
+        <button class="nav-btn" id="nextBtn">다음 ➡️</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progress = document.getElementById('progress');
+        const slideNumber = document.getElementById('slideNumber');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+            
+            progress.style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            slideNumber.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
+            nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // 키보드 방향키로도 넘기기
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+        
+        // 화면 클릭으로도 넘기기
+        document.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('nav-btn')) {
+                const clickX = e.clientX;
+                const screenWidth = window.innerWidth;
+                
+                if (clickX > screenWidth / 2) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        });
+        
+        updateSlide();
+    </script>
+</body>
+</html>
